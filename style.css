@@ -1,0 +1,79 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; overflow: hidden; font-family: 'Arial', sans-serif; }
+
+canvas { position: fixed; inset: 0; z-index: 1; }
+
+/* Đếm ngược */
+#countdown-wrapper {
+    position: fixed; inset: 0; display: flex; justify-content: center;
+    align-items: center; background: #000; z-index: 200;
+}
+#timer { font-size: 10rem; color: gold; font-weight: bold; text-shadow: 0 0 30px orange; }
+
+/* Nút bấm */
+#btn-start, #btn-gift {
+    position: fixed; left: 50%; transform: translate(-50%, -50%);
+    padding: 15px 35px; font-size: 1.3rem; border-radius: 50px;
+    cursor: pointer; font-weight: bold; z-index: 101; border: 2px solid gold;
+}
+#btn-start { top: 50%; background: #d40000; color: gold; animation: pulse 1s infinite; }
+#btn-gift { bottom: 50px; background: gold; color: #d40000; box-shadow: 0 0 20px gold; }
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Tiêu đề & Lời chúc chính */
+.hero { position: absolute; top: 10%; width: 100%; text-align: center; z-index: 5; pointer-events: none; }
+#title, #year, .author, #wish-container { opacity: 0; transition: 1.5s; color: white; }
+#title { font-size: 3.5rem; color: gold; text-shadow: 0 0 15px gold; }
+#year { 
+    font-size: 7rem; font-weight: bold;
+    text-shadow: 0 0 10px #ff0000, 0 0 30px #ff0000, 0 0 60px #ff0000;
+    animation: neon 1.5s infinite alternate;
+}
+@keyframes neon { from { filter: brightness(1); } to { filter: brightness(1.5); } }
+
+/* CSS Hiệu ứng chữ chạy Cầu vồng */
+#wish-container { width: 100%; overflow: hidden; margin-top: 20px; }
+#marquee-box { white-space: nowrap; width: 100%; overflow: hidden; }
+.marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    font-size: 2.2rem;
+    font-weight: bold;
+    background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #8b00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: marquee 20s linear infinite, rainbow 3s linear infinite;
+}
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+@keyframes rainbow { to { background-position: 200% center; } }
+
+.author { margin-top: 15px; color: gold; font-size: 1.2rem; }
+.show { opacity: 1 !important; transform: translateY(0) !important; }
+
+/* Trang con (Thiệp) */
+.full-page-modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+    z-index: 300; justify-content: center; align-items: center;
+}
+.letter-content {
+    background: #fff5e6; padding: 40px; border-radius: 15px; border: 8px double #d40000;
+    width: 90%; max-width: 500px; text-align: center; color: #333;
+}
+.letter-title { color: #d40000; margin-bottom: 15px; }
+.highlight { color: #d40000; font-weight: bold; font-size: 1.4rem; }
+#btn-show-lixi { margin-top: 20px; padding: 10px 25px; background: #d40000; color: #fff; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; }
+
+/* Modal Lì Xì */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 400; justify-content: center; align-items: center; }
+.modal-content { background: linear-gradient(135deg, #d40000, #ff4d4d); padding: 30px; border-radius: 20px; border: 3px solid gold; text-align: center; color: #fff; }
+.envelope-container { display: flex; justify-content: space-around; margin-top: 20px; }
+.envelope { font-size: 4rem; cursor: pointer; animation: shake 1s infinite; }
+@keyframes shake { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+#lucky-wish { font-size: 1.5rem; margin: 20px 0; font-weight: bold; }
+#get-another { background: gold; color: #d40000; padding: 8px 15px; border: none; font-weight: bold; cursor: pointer; }
+.close-btn { position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; color: gold; }

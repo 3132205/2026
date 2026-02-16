@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 - Minh Nguyen</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <audio id="music" src="assets/Một Năm Mới Bình An.mp3" loop></audio>
+
+    <div id="countdown-wrapper">
+        <div id="timer">10</div>
+    </div>
+
+    <button id="btn-start" style="display: none;">BẤM VÀO ĐÂY NÈ! 🧧</button>
+
+    <div class="hero">
+        <h1 id="title">CHÚC MỪNG NĂM MỚI</h1>
+        <h2 id="year">2026</h2>
+        
+        <div id="wish-container">
+            <h3 class="signature-text">Chúc cho mọi người năm mới vạn sự như ý, triệu sự như mơ, trăm sự bất ngờ, hàng giờ hạnh phúc.</h3>
+            <h4 class="signature-text">Sung túc đủ đầy, tiền vào như nước, lộc đến đầy tay, vận may gõ cửa.</h4>
+        </div>
+        
+        <p class="author">Designed by Minh Nguyen</p>
+    </div>
+
+    <button id="btn-gift" style="display: none;"> LỜI CHÚC NĂM MỚI 🎁</button>
+
+    <div id="wish-page" class="full-page-modal">
+        <div class="letter-content">
+            <h2 class="letter-title">🧧 THƯ CHÚC TẾT 🧧</h2>
+            <p id="main-wish-text">
+                Chúc bạn và gia đình một năm mới vạn sự hanh thông, triệu sự ấm lồng , trăm đồng đút túi <br>
+                <span class="highlight">An Khang Thịnh Vượng - Vạn Sự Như Ý</span>. <br>
+                Năm mới đến rồi, nghe một tiếng “Ting Ting” vang lên như báo hiệu mọi muộn phiền của năm cũ khép lại và những điều tốt đẹp đang bắt đầu. Chúc bạn bước sang năm mới với thật nhiều sức khỏe, luôn giữ được tinh thần lạc quan và nụ cười trên môi. <br>
+                Mong rằng công việc, học tập đều thuận lợi, mọi dự định ấp ủ bấy lâu sẽ sớm thành hiện thực, cố gắng bao nhiêu cũng được đền đáp xứng đáng bấy nhiêu.
+
+Ting một cái cho may mắn gõ cửa, Ting hai cái cho tiền tài rủng rỉnh, Ting ba cái cho tình duyên và các mối quan hệ ngày càng tốt đẹp. Hy vọng năm mới sẽ mang đến cho bạn nhiều cơ hội mới, nhiều trải nghiệm đáng nhớ và thật nhiều niềm vui bên gia đình, bạn bè. Chúc một năm an khang, thịnh vượng, vạn sự như ý và hạnh phúc trọn vẹn! 🎉✨
+            </p>
+            <button id="btn-show-lixi" style="display: none;">HÁI LỘC ĐẦU XUÂN 🧧</button>
+        </div>
+    </div>
+
+    <div id="wish-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title">CHỌN MỘT BAO LÌ XÌ NHÉ! 🧧</h3>
+            <div class="envelope-container" id="envelope-box">
+                <div class="envelope" onclick="openEnvelope()">🧧</div>
+                <div class="envelope" onclick="openEnvelope()">🧧</div>
+                <div class="envelope" onclick="openEnvelope()">🧧</div>
+            </div>
+            <div id="result-area" style="display: none;">
+                <p id="lucky-wish"></p>
+                <button id="get-another">Rút lại bao khác</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
